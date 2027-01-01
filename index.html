@@ -475,7 +475,7 @@ function render() {
   const loggedSet = new Set(allYearEntries.map(e => e.date));
   const missingDates = [];
   const todayStr = nowDate.getFullYear()+'-'+String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0');
-  for (let d = new Date(yearStart); d <= nowDate; d.setDate(d.getDate()+1)) {
+  for (let d = new Date(yearStart); d <= yearEnd; d.setDate(d.getDate()+1)) {
     const ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
     if (!loggedSet.has(ds)) missingDates.push(ds);
   }
